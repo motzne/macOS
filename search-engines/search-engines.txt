@@ -1,0 +1,9 @@
+# Website-Suche für Brave / Chrome (Shortcuts in der Adressleiste)
+# Format:  Kürzel | Name | URL   (%s = Suchbegriff)
+# Einspielen (Browser vorher beenden, Standard ist brave):
+#   Mac:      search-engines/mac.sh [brave|chrome]
+#   Windows:  py search-engines\windows.py [brave|chrome]
+# Anhängen von "export" gibt die eigenen Suchen des Browsers in diesem Format aus.
+
+gx | Galaxus | https://www.galaxus.ch/search?q=%s
+gh | GitHub | https://github.com/search?q=%s

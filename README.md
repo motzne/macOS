@@ -98,6 +98,17 @@ Maschinenspezifisches (z.B. der oMLX-Pfad) bleibt in der lokalen `~/.zshrc`.
 
 Rechts davon die Ordner: Downloads, Programme.
 
+## Browser-Suchkürzel (Brave / Chrome)
+
+In [`search-engines/search-engines.txt`](search-engines/search-engines.txt) stehen die Website-Suchen (`gx Suchbegriff` in der Adressleiste), pro Zeile `Kürzel | Name | URL` mit `%s` als Platzhalter. Browser vorher beenden, dann:
+
+```bash
+search-engines/mac.sh [brave|chrome]           # Mac (Standard: brave)
+py search-engines\windows.py [brave|chrome]    # Windows, braucht nur Python, kein Admin
+```
+
+Mit `export` am Schluss werden die eigenen Suchen des Browsers im selben Format ausgegeben (z.B. `> search-engines/search-engines.txt`). Gleiches Kürzel wird ersetzt, vorher wird `Web Data.bak` als Backup angelegt. Nur das Profil `Default` wird bearbeitet.
+
 ## Security
 
 - A very good Security Hardening Guide. Credit to [drduh](https://github.com/drduh/macOS-Security-and-Privacy-Guide)
