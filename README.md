@@ -55,7 +55,7 @@ brew bundle cleanup --file=Brewfile   # zeigt, was installiert, aber nicht gelis
 
 ### Privat
 
-- Adobe Digital Editions, Cyberduck, Google Drive (inkl. Docs/Sheets/Slides), Navigraph Charts, OmniDiskSweeper, Proton Drive/Pass/VPN, qFlipper, Raspberry Pi Imager, Sonos, Spotify, UTM, VirtualBox, Vorssaint, WiFiman
+- Cyberduck, Google Drive (inkl. Docs/Sheets/Slides), Navigraph Charts, OmniDiskSweeper, Proton Drive/Pass/VPN, qFlipper, Raspberry Pi Imager, Sonos, Spotify, UTM, VirtualBox, Vorssaint, WiFiman
 - App Store: Brother P-touch Editor, GarageBand, iMovie
 
 ### Manuell / eigener Installer
@@ -65,6 +65,8 @@ brew bundle cleanup --file=Brewfile   # zeigt, was installiert, aber nicht gelis
 - Herdr.app (Desktop-App; CLI kommt via Brewfile)
 - Basis/Office: Cisco JabberVDI, Microsoft Defender (via Firmen-MDM)
 - Privat: Threema Beta, VMware Fusion (Broadcom-Download), Bionic
+
+Nicht mehr installierbar: Adobe Digital Editions (Installer nur für Intel/Rosetta).
 
 ## Terminal & zsh
 

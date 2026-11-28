@@ -1,7 +1,5 @@
 # Privat: zusätzlich zur Basis (Brewfile)
 # brew bundle --file=Brewfile.private
-# E-Book-Reader / DRM
-cask "adobe-digital-editions"
 # FTP/SFTP/S3-Client
 cask "cyberduck"
 # Google Drive (inkl. Docs/Sheets/Slides-Verknüpfungen)
