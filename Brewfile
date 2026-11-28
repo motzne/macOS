@@ -58,7 +58,7 @@ cask "onedrive"
 # Notizen & Wiki
 cask "notion"
 # Open-source application firewall and outbound connection monitor
-cask "momenbasel/puresnitch/puresnitch"
+cask "momenbasel/puresnitch/purefence"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
 # GUI for Redis
