@@ -1,0 +1,31 @@
+# Privat: zusätzlich zur Basis (Brewfile)
+# brew bundle --file=Brewfile.private
+# E-Book-Reader / DRM
+cask "adobe-digital-editions"
+# FTP/SFTP/S3-Client
+cask "cyberduck"
+# Google Drive (inkl. Docs/Sheets/Slides-Verknüpfungen)
+cask "google-drive"
+# Flugkarten
+cask "navigraph-charts"
+# Speicherplatz-Analyse
+cask "omnidisksweeper"
+# Proton
+cask "proton-drive"
+cask "proton-pass"
+cask "protonvpn"
+# Flipper Zero
+cask "qflipper"
+cask "raspberry-pi-imager"
+cask "sonos"
+cask "spotify"
+# Virtualisierung
+cask "utm"
+cask "virtualbox"
+# Mac-Utilities
+cask "vorssaint"
+# Ubiquiti Netzwerk-Tool
+cask "wifiman"
+mas "Brother P-touch Editor", id: 1453365242
+mas "GarageBand", id: 682658836
+mas "iMovie", id: 408981434

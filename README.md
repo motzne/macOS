@@ -14,8 +14,10 @@ My personal guide for a good macOS setup (Stand: 2026-11, Apple Silicon)
 mkdir -p ~/Projects/after_work && cd ~/Projects/after_work
 git clone <repo-url> macOS
 
-# 3. Alles aus dem Brewfile installieren (Formulae, Casks, VS Code Extensions, npm global)
+# 3. Basis installieren (Formulae, Casks, App Store, VS Code Extensions, npm global)
 brew bundle --file=~/Projects/after_work/macOS/Brewfile
+#    Nur auf dem privaten Mac zusätzlich:
+brew bundle --file=~/Projects/after_work/macOS/Brewfile.private
 
 # 4. zsh-Konfiguration einbinden
 echo "source ~/Projects/after_work/macOS/.zshrc" >> ~/.zshrc
@@ -27,59 +29,56 @@ nvm install node && nvm alias default node
 ~/Projects/after_work/macOS/dock/restore-dock.sh
 ```
 
+Bereits manuell installierte Apps übernimmt brew mit `brew bundle install --adopt`.
+
 ## Homebrew
 
-Die vollständige Liste steht im [`Brewfile`](Brewfile). Aktualisieren mit:
+Zwei Listen:
+
+- [`Brewfile`](Brewfile) – **Basis**, auf jedem Mac (privat und Office)
+- [`Brewfile.private`](Brewfile.private) – nur privat, zusätzlich zur Basis
+
+Neue Apps von Hand in die passende Datei eintragen (`brew bundle dump` würde alles in eine Datei schreiben). Was fehlt bzw. nicht mehr im Brewfile steht:
 
 ```bash
-brew bundle dump --file=~/Projects/after_work/macOS/Brewfile --force
+brew bundle check --verbose --file=Brewfile
+brew bundle cleanup --file=Brewfile   # zeigt, was installiert, aber nicht gelistet ist
 ```
 
-### Formulae (CLI)
+### Basis
 
-- `docker` – Container
-- `gh` – GitHub CLI
-- `herdr` – Agent multiplexer im Terminal
-- `nvm` – Node-Versionen
-- `opencode` – AI coding agent im Terminal
-- `python@3.15`
+- CLI: `cloudflared`, `gh`, `herdr`, `mas`, `nvm`, `opencode`, `python@3.15`, `zsh-autosuggestions`, `zsh-syntax-highlighting`
+- [1Password](https://1password.com/) (+ `1password-cli`), [AppCleaner](https://freemacsoft.net/appcleaner/), ArtCraft, DeckCraft, [Brave Browser](https://brave.com/), [Bruno](https://www.usebruno.com/) (API-Client), [Citrix Workspace](https://www.citrix.com/downloads/workspace-app/), [Claude](https://claude.ai/download), [Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli), [Docker Desktop](https://www.docker.com/products/docker-desktop), [FluidVoice](https://altic.dev/fluid), Logi Options+, [macshot](https://github.com/sw33tLie/macshot), Microsoft 365 (Word, Excel, PowerPoint, Outlook, OneNote, Teams, OneDrive), [Notion](https://www.notion.com/), [PureSnitch](https://github.com/momenbasel/puresnitch), [Rectangle](https://rectangleapp.com/), Redis Insight, [Visual Studio Code](https://code.visualstudio.com/)
+- App Store: Apple Configurator, The Unarchiver, Windows App
+- VS Code: Claude Code, Prettier, Auto Rename Tag, Excalidraw, opencode, vscode-pdf, Vue (Official)
+- npm: `@caveman-ai/cli`, `@opencode/cli`, `pnpm`
 
-### Casks (Apps)
+### Privat
 
-- [1Password](https://1password.com/) – Password manager
-- [AppCleaner](https://freemacsoft.net/appcleaner/) – Apps sauber deinstallieren
-- [Brave Browser](https://brave.com/)
-- [Citrix Workspace](https://www.citrix.com/downloads/workspace-app/)
-- [Claude](https://claude.ai/download) – Desktop-App
-- [Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli)
-- [FluidVoice](https://altic.dev/fluid) – Offline-Diktat
-- [macshot](https://github.com/sw33tLie/macshot) – Screenshots & Screen Recording
-- [PureSnitch](https://github.com/momenbasel/puresnitch) – Application firewall (Tap `momenbasel/puresnitch`)
-- [Visual Studio Code](https://code.visualstudio.com/)
-
-### VS Code Extensions & npm global (ebenfalls im Brewfile)
-
-- VS Code: `anthropic.claude-code`, `sst-dev.opencode`
-- npm: `@caveman-ai/cli`, `pnpm`
-
-## Nicht über Homebrew installiert
-
-### App Store
-
-- GarageBand
-- iMovie
-- Keynote, Numbers, Pages (Creator Studio)
+- Adobe Digital Editions, Cyberduck, Google Drive (inkl. Docs/Sheets/Slides), Navigraph Charts, OmniDiskSweeper, Proton Drive/Pass/VPN, qFlipper, Raspberry Pi Imager, Sonos, Spotify, UTM, VirtualBox, Vorssaint, WiFiman
+- App Store: Brother P-touch Editor, GarageBand, iMovie
 
 ### Manuell / eigener Installer
 
 - [oMLX](https://github.com/jundot/omlx) ([Releases](https://github.com/jundot/omlx/releases)) – lokale MLX-Modelle; der Installer trägt den CLI-Pfad (`~/.omlx/bin`) selbst in `~/.zshrc` ein
 - [Claude Code](https://claude.com/claude-code) – `curl -fsSL https://claude.ai/install.sh | bash` (installiert nach `~/.local/bin/claude`)
+- Herdr.app (Desktop-App; CLI kommt via Brewfile)
+- Basis/Office: Cisco JabberVDI, Microsoft Defender (via Firmen-MDM)
+- Privat: Threema Beta, VMware Fusion (Broadcom-Download), Bionic
 
-## zsh
+## Terminal & zsh
+
+Standard ist das macOS-Terminal (kein iTerm2), Panes/Sessions über `herdr`.
+
+Terminal-Einstellung: Profile → Tastatur → **Wahltaste als Meta-Taste verwenden** (⌥←/→ springt wortweise).
 
 Kein oh-my-zsh, kein Prompt-Framework. Die [`.zshrc`](.zshrc) im Repo enthält:
 
 - Locale und `HOMEBREW_NO_AUTO_UPDATE`
+- History (geteilt zwischen Tabs, ohne Duplikate), Pfeil hoch/runter sucht nach getipptem Anfang
+- Completion mit Menü, Gross-/Kleinschreibung egal, inkl. Homebrew-Completions
+- Prompt: `➜` (grün/rot je nach Exit-Code), Ordner, Git-Branch
+- Vorschläge aus der History in Grau (`→` übernimmt) und Syntax-Highlighting (Homebrew-Plugins)
 - Git-Aliases (`gco`, `gbranch`, `gpull`, `gpush`, `gclone`), `o` (Finder öffnen), `zshrc` (in VS Code öffnen)
 - nvm inkl. automatischem Wechsel der Node-Version anhand einer `.nvmrc`
 

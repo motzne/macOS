@@ -5,6 +5,37 @@
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export HOMEBREW_NO_AUTO_UPDATE=1
+export CLICOLOR=1
+autoload -U add-zsh-hook
+
+# --- History -----------------------------------------------------------------
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS INTERACTIVE_COMMENTS
+
+# Pfeil hoch/runter: History nach dem bereits getippten Anfang durchsuchen
+autoload -U up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey -e
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# --- Completion (inkl. Homebrew-Completions für gh, docker, ...) -------------
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' list-colors ''
+
+# --- Prompt: Status-Pfeil, Ordner, Git-Branch --------------------------------
+autoload -Uz vcs_info
+add-zsh-hook precmd vcs_info
+zstyle ':vcs_info:git:*' formats ' %F{blue}(%F{red}%b%F{blue})%f'
+setopt PROMPT_SUBST
+PROMPT='%(?.%F{green}.%F{red})➜%f %F{cyan}%1~%f${vcs_info_msg_0_} '
 
 # --- Aliases -----------------------------------------------------------------
 alias zshrc="code ~/.zshrc"
@@ -22,7 +53,6 @@ export NVM_DIR="$HOME/.nvm"
 
 # Automatisch die Node-Version aus .nvmrc verwenden
 if command -v nvm >/dev/null 2>&1; then
-  autoload -U add-zsh-hook
   load-nvmrc() {
     local nvmrc_path="$(nvm_find_nvmrc)"
     if [[ -n $nvmrc_path ]]; then
@@ -39,3 +69,11 @@ if command -v nvm >/dev/null 2>&1; then
   add-zsh-hook chpwd load-nvmrc
   load-nvmrc
 fi
+
+# --- Plugins (via Homebrew) --------------------------------------------------
+# Vorschläge aus der History in Grau (→ übernimmt), farbige Befehle.
+# syntax-highlighting muss als Letztes geladen werden.
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  [ -r "/opt/homebrew/share/$plugin/$plugin.zsh" ] && source "/opt/homebrew/share/$plugin/$plugin.zsh"
+done
+unset plugin
