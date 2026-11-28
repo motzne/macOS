@@ -66,8 +66,6 @@ brew bundle cleanup --file=Brewfile   # zeigt, was installiert, aber nicht gelis
 - Basis/Office: Cisco JabberVDI, Microsoft Defender (via Firmen-MDM)
 - Privat: Threema Beta, VMware Fusion (Broadcom-Download), Bionic
 
-Nicht mehr installierbar: Adobe Digital Editions (Installer nur für Intel/Rosetta).
-
 ## Terminal & zsh
 
 Standard ist das macOS-Terminal (kein iTerm2), Panes/Sessions über `herdr`.
