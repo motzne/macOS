@@ -55,9 +55,6 @@ cask "rectangle"
 cask "redis-insight"
 # Open-source code editor
 cask "visual-studio-code"
-mas "Apple Configurator", id: 1037126344
-mas "The Unarchiver", id: 425424353
-mas "Windows App", id: 1295203466
 vscode "anthropic.claude-code"
 vscode "esbenp.prettier-vscode"
 vscode "formulahendry.auto-rename-tag"
