@@ -11,6 +11,8 @@ brew "herdr"
 brew "mas"
 # Manage multiple Node.js versions
 brew "nvm"
+# JavaScript runtime (nötig für die npm-Einträge in brew bundle)
+brew "node"
 # AI coding agent, built for the terminal
 brew "opencode"
 # Interpreted, interactive, object-oriented programming language
@@ -48,7 +50,7 @@ cask "macshot"
 # Notizen & Wiki
 cask "notion"
 # Open-source application firewall and outbound connection monitor
-cask "momenbasel/puresnitch/purefence"
+cask "momenbasel/puresnitch/puresnitch"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
 # GUI for Redis
@@ -63,5 +65,4 @@ vscode "sst-dev.opencode"
 vscode "tomoki1207.pdf"
 vscode "vue.volar"
 npm "@caveman-ai/cli"
-npm "@opencode/cli"
 npm "pnpm"
