@@ -27,3 +27,11 @@ cask "wifiman"
 mas "Brother P-touch Editor", id: 1453365242
 mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
+# Microsoft 365
+cask "microsoft-excel"
+cask "microsoft-onenote"
+cask "microsoft-outlook"
+cask "microsoft-powerpoint"
+cask "microsoft-teams"
+cask "microsoft-word"
+cask "onedrive"
