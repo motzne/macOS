@@ -43,18 +43,8 @@ cask "deckcraft"
 cask "docker-desktop"
 # Offline voice-to-text dictation app with AI enhancement
 cask "fluidvoice"
-# Logitech Maus/Tastatur-Konfiguration
-cask "logi-options+"
 # Screenshot and screen recording tool
 cask "macshot"
-# Microsoft 365
-cask "microsoft-excel"
-cask "microsoft-onenote"
-cask "microsoft-outlook"
-cask "microsoft-powerpoint"
-cask "microsoft-teams"
-cask "microsoft-word"
-cask "onedrive"
 # Notizen & Wiki
 cask "notion"
 # Open-source application firewall and outbound connection monitor
