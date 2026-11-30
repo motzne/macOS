@@ -53,8 +53,6 @@ cask "momenbasel/puresnitch/purefence"
 cask "rectangle"
 # GUI for Redis
 cask "redis-insight"
-# Privates VPN (Fernwartung betreuter Macs, siehe macOS_RemoteSetup)
-cask "tailscale-app"
 # Open-source code editor
 cask "visual-studio-code"
 mas "Apple Configurator", id: 1037126344
