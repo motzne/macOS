@@ -2,10 +2,6 @@
 # brew bundle --file=Brewfile.private
 # FTP/SFTP/S3-Client
 cask "cyberduck"
-# Google Drive (inkl. Docs/Sheets/Slides-Verknüpfungen)
-cask "google-drive"
-# Flugkarten
-cask "navigraph-charts"
 # Speicherplatz-Analyse
 cask "omnidisksweeper"
 # Proton
@@ -20,13 +16,11 @@ cask "spotify"
 # Virtualisierung
 cask "utm"
 cask "virtualbox"
-# Mac-Utilities
-cask "vorssaint"
 # Ubiquiti Netzwerk-Tool
 cask "wifiman"
+# Mac App Store command-line interface (für die mas-Einträge)
+brew "mas"
 mas "Brother P-touch Editor", id: 1453365242
-mas "GarageBand", id: 682658836
-mas "iMovie", id: 408981434
 # Microsoft 365
 cask "microsoft-excel"
 cask "microsoft-onenote"
@@ -35,9 +29,10 @@ cask "microsoft-powerpoint"
 cask "microsoft-teams"
 cask "microsoft-word"
 cask "onedrive"
+# Cloudflare Tunnel client (SSH via Cloudflare Access)
+brew "cloudflared"
 # Privates VPN (Fernwartung betreuter Macs, siehe macOS_RemoteSetup)
 cask "tailscale-app"
 # Other Tools
 mas "Apple Configurator", id: 1037126344
-mas "The Unarchiver", id: 425424353
 mas "Windows App", id: 1295203466
