@@ -1,0 +1,10 @@
+# Experimental
+# Open-source application firewall and outbound connection monitor
+tap "momenbasel/puresnitch", trusted: true
+cask "momenbasel/puresnitch/puresnitch"
+
+
+# Offline voice-to-text dictation app with AI enhancement
+cask "fluidvoice"
+# GUI for Redis
+cask "redis-insight"
