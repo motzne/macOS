@@ -1,14 +1,10 @@
 # Basis: auf jedem Mac (privat und Office)
 # Privat zusätzlich: Brewfile.private
-tap "momenbasel/puresnitch", trusted: true
-# Cloudflare Tunnel client (SSH via Cloudflare Access)
-brew "cloudflared"
+# Experimental zusätzlich: Brewfile.experimental
 # GitHub command-line tool
 brew "gh"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
-# Mac App Store command-line interface (für die mas-Einträge)
-brew "mas"
 # Manage multiple Node.js versions
 brew "nvm"
 # JavaScript runtime (nötig für die npm-Einträge in brew bundle)
@@ -25,8 +21,6 @@ brew "zsh-syntax-highlighting"
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Application uninstaller
-cask "appcleaner"
 # Web browser focusing on privacy
 cask "brave-browser"
 # Open-source API client (Ersatz für Postman)
@@ -49,12 +43,6 @@ cask "fluidvoice"
 cask "macshot"
 # Notizen & Wiki
 cask "notion"
-# Open-source application firewall and outbound connection monitor
-cask "momenbasel/puresnitch/puresnitch"
-# Move and resize windows using keyboard shortcuts or snap areas
-cask "rectangle"
-# GUI for Redis
-cask "redis-insight"
 # Open-source code editor
 cask "visual-studio-code"
 vscode "anthropic.claude-code"
