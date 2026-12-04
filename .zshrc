@@ -70,6 +70,10 @@ if command -v nvm >/dev/null 2>&1; then
   load-nvmrc
 fi
 
+# --- LUKB Proxy & Zertifikate (nur auf dem Firmen-Mac vorhanden) -------------
+# Modus auto: Proxy-Variablen nur, wenn AnyConnect verbunden ist.
+[ -f ~/.lukb.proxy.conf ] && source ~/.lukb.proxy.conf
+
 # --- Plugins (via Homebrew) --------------------------------------------------
 # Vorschläge aus der History in Grau (→ übernimmt), farbige Befehle.
 # syntax-highlighting muss als Letztes geladen werden.
